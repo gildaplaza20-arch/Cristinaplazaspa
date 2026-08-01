@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es" style="--accent-deep: #c99bb0; --accent: #d8aabf; --blush: #f3dce3;"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristinaplazaspa — Para el mal tiempo, un buen masaje</title>
+<style>
+  /* ============================================================
+     TOKENS DE DISEÑO — paleta pastel + blanco, tipografía spa
+     ============================================================ */
+  :root{
+    --bg: #ffffff;
+    --bg-soft: #fdf9fb;
+    --blush: #f3dce3;
+    --blush-deep: #e9c3d0;
+    --lavender: #e7e0f3;
+    --sage: #dceae1;
+    --ink: #3d3640;
+    --ink-soft: #837a89;
+    --accent: #c99bb0;
+    --accent-deep: #b47e97;
+    --whatsapp: #25d366;
+    --whatsapp-deep: #1ebe5b;
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 10px 30px -12px rgba(90, 60, 80, 0.18);
+    --shadow-soft: 0 4px 14px -6px rgba(90, 60, 80, 0.14);
+    --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  button{ font-family: inherit; cursor:pointer; }
+  :focus-visible{ outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+
+  /* ---------- ONDA DECORATIVA (elemento firma) ---------- */
+  .wave-divider{
+    width:100%; line-height:0; overflow:hidden;
+  }
+  .wave-divider svg{ width:100%; height:60px; display:block; }
+
+  /* ---------- ENCABEZADO ---------- */
+  header.hero{
+    position:relative;
+    padding: 64px 20px 90px;
+    text-align:center;
+    background: linear-gradient(180deg, var(--blush) 0%, var(--lavender) 55%, var(--bg-soft) 100%);
+    overflow:hidden;
+  }
+  header.hero::before, header.hero::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter: blur(2px);
+    opacity:0.55;
+  }
+  header.hero::before{
+    width:220px; height:220px;
+    background: var(--sage);
+    top:-70px; left:-60px;
+  }
+  header.hero::after{
+    width:160px; height:160px;
+    background: var(--bg);
+    bottom:-40px; right:-40px;
+  }
+  .logo-mark{
+    position:relative;
+    z-index:1;
+    width:74px; height:74px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background: var(--bg);
+    box-shadow: var(--shadow-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-style: italic;
+    color: var(--accent-deep);
+  }
+  .biz-name{
+    position:relative; z-index:1;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin: 0 0 8px;
+    letter-spacing: 0.3px;
+  }
+  .biz-slogan{
+    position:relative; z-index:1;
+    margin:0; font-size: 1.05rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* ---------- SECCIONES GENERALES ---------- */
+  section{ padding: 52px 20px; max-width: 880px; margin: 0 auto; }
+  .section-title{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.7rem;
+    text-align:center;
+    margin: 0 0 28px;
+    color: var(--accent-deep);
+  }
+
+  /* ---------- SOBRE EL NEGOCIO ---------- */
+  #about p{
+    text-align:center;
+    font-size: 1.05rem;
+    line-height:1.7;
+    color: var(--ink);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ---------- CATÁLOGO ---------- */
+  #products-grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 8px;
+  }
+  @media(min-width: 620px){
+    #products-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media(min-width: 920px){
+    #products-grid{ grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .product-card{
+    background: var(--bg-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .product-card:hover{ transform: translateY(-4px); box-shadow: var(--shadow); }
+  .product-image{
+    height: 150px;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--lavender);
+    font-size: 3.2rem;
+  }
+  .product-image img{ width:100%; height:100%; object-fit:cover; }
+  .product-body{ padding: 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .product-body h3{
+    font-family: var(--font-display);
+    font-style: italic;
+    margin:0;
+    font-size: 1.25rem;
+  }
+  .product-price{
+    font-weight:700;
+    color: var(--accent-deep);
+    font-size: 1.05rem;
+  }
+  .product-desc{
+    color: var(--ink-soft);
+    font-size: .92rem;
+    line-height:1.55;
+    flex:1;
+  }
+  .btn-whatsapp{
+    margin-top: 10px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background: var(--whatsapp);
+    color:#fff; border:none;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    font-weight:700; font-size: .95rem;
+    text-decoration:none;
+    transition: background .2s ease;
+  }
+  .btn-whatsapp:hover{ background: var(--whatsapp-deep); }
+
+  /* ---------- CONTACTO ---------- */
+  #contact{ text-align:center; }
+  .contact-buttons{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px;
+    margin-top: 18px;
+  }
+  .contact-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    text-decoration:none;
+    font-weight:700;
+    font-size: .95rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform .2s ease;
+  }
+  .contact-btn:hover{ transform: translateY(-2px); }
+  .contact-btn.wa{ background: var(--whatsapp); color:#fff; }
+  .contact-btn.ig{ background: var(--lavender); color: var(--ink); }
+  .contact-btn.mail{ background: var(--sage); color: var(--ink); }
+  .contact-city{ margin-top: 18px; color: var(--ink-soft); font-size: .95rem; }
+
+  /* ---------- PIE DE PÁGINA ---------- */
+  footer{
+    text-align:center;
+    padding: 28px 20px 100px;
+    color: var(--ink-soft);
+    font-size: .82rem;
+    background: var(--bg-soft);
+  }
+
+  /* ============================================================
+     ZONA DE EDICIÓN (solo en el editor privado)
+     ============================================================ */
+  .edit-only{ }
+  body.edit-mode .product-card{ outline: 2px dashed var(--accent); }
+
+  #editToggleBtn{
+    position: fixed;
+    bottom: 20px; right: 20px;
+    z-index: 500;
+    background: var(--ink);
+    color:#fff;
+    border:none;
+    padding: 14px 18px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    font-weight:700;
+    font-size: .95rem;
+  }
+
+  .card-controls{
+    display:flex; gap:6px; padding: 0 20px 16px;
+  }
+  .card-controls button{
+    flex:1;
+    background: var(--bg);
+    border: 1px solid var(--blush-deep);
+    border-radius: var(--radius-sm);
+    padding: 8px 4px;
+    font-size: .9rem;
+  }
+  .card-controls button:hover{ background: var(--blush); }
+
+  #editPanel{
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 54, 64, 0.55);
+    z-index: 600;
+    display:flex;
+    justify-content:flex-end;
+    overflow:hidden;
+  }
+  #editPanel[hidden]{ display:none; }
+  .panel-inner{
+    background: var(--bg);
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    overflow-y:auto;
+    padding: 24px 22px 60px;
+    box-shadow: -10px 0 30px rgba(0,0,0,.15);
+  }
+  .panel-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom: 18px;
+  }
+  .panel-header h2{
+    font-family: var(--font-display); font-style: italic;
+    margin:0; font-size:1.4rem; color: var(--accent-deep);
+  }
+  #closePanelBtn{
+    background: var(--blush); border:none; border-radius:50%;
+    width:34px; height:34px; font-size:1rem;
+  }
+
+  .panel-section{
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #f0e8ec;
+  }
+  .panel-section h3{
+    font-size: .95rem; text-transform:uppercase; letter-spacing:.06em;
+    color: var(--ink-soft); margin: 0 0 12px;
+  }
+  .field{ margin-bottom: 12px; }
+  .field label{
+    display:block; font-size: .82rem; font-weight:700; margin-bottom:4px; color:var(--ink);
+  }
+  .field input, .field textarea, .field select{
+    width:100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid #e4d8de;
+    font-size: .92rem;
+    font-family: inherit;
+    background: var(--bg-soft);
+  }
+  .field textarea{ resize: vertical; min-height: 64px; }
+  .field-row{ display:flex; gap:10px; }
+  .field-row .field{ flex:1; }
+
+  .btn-primary{
+    width:100%;
+    background: var(--accent-deep);
+    color:#fff; border:none;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-weight:700;
+    margin-top: 6px;
+  }
+  .btn-primary:hover{ background: var(--accent); }
+  .btn-secondary{
+    width:100%;
+    background: var(--bg-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent-deep);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-weight:700;
+    margin-top: 8px;
+  }
+  .btn-secondary:hover{ background: var(--blush); }
+
+  .product-list-item{
+    display:flex; align-items:center; gap:10px;
+    padding: 10px; margin-bottom:8px;
+    background: var(--bg-soft);
+    border-radius: var(--radius-sm);
+  }
+  .product-list-item span.mini-img{ font-size:1.4rem; width:30px; text-align:center; }
+  .product-list-item .info{ flex:1; }
+  .product-list-item .info strong{ display:block; font-size:.9rem; }
+  .product-list-item .info small{ color: var(--ink-soft); }
+  .product-list-item .actions{ display:flex; gap:4px; }
+  .product-list-item .actions button{
+    background:none; border:none; font-size:1rem; padding:4px;
+  }
+
+  .howto-box{
+    background: var(--sage);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    font-size: .87rem;
+    line-height: 1.6;
+  }
+  .howto-box ol{ margin: 8px 0 0; padding-left: 20px; }
+  .howto-box strong{ display:block; margin-bottom:4px; }
+
+  .export-buttons{ display:flex; flex-direction:column; gap:8px; }
+
+  .toast{
+    position: fixed;
+    bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color:#fff;
+    padding: 12px 20px; border-radius: 999px;
+    font-size: .9rem; box-shadow: var(--shadow);
+    z-index: 900;
+    opacity:0; pointer-events:none;
+    transition: opacity .3s ease;
+  }
+  .toast.show{ opacity:1; }
+
+  /* Modal de producto */
+  #productModalOverlay{
+    position: fixed; inset:0;
+    background: rgba(61,54,64,.6);
+    z-index: 700;
+    display:flex; align-items:center; justify-content:center;
+    padding: 16px;
+  }
+  #productModalOverlay[hidden]{ display:none; }
+  .product-modal{
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    width:100%; max-width: 420px;
+    max-height: 90vh;
+    overflow-y:auto;
+    box-shadow: var(--shadow);
+  }
+  .product-modal h3{
+    font-family: var(--font-display); font-style: italic;
+    margin-top:0; color: var(--accent-deep);
+  }
+
+  @media(prefers-reduced-motion: reduce){
+    *{ transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body class="edit-mode">
+
+<!-- ============================================================
+     VISTA PÚBLICA — esto es lo que ven los clientes
+     ============================================================ -->
+<div id="site">
+
+  <header class="hero" id="headerSection">
+    <div class="logo-mark" id="logoMark">C</div>
+    <h1 class="biz-name" id="bizName">Cristinaplazaspa</h1>
+    <p class="biz-slogan" id="bizSlogan">Para el mal tiempo, un buen masaje</p>
+  </header>
+
+  <div class="wave-divider">
+    <svg viewBox="0 0 500 60" preserveAspectRatio="none"><path d="M0,30 C125,60 375,0 500,30 L500,60 L0,60 Z" fill="var(--bg-soft)"></path></svg>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">Sobre nosotras</h2>
+    <p id="bizDescription">Ofrezco relajación, modelar tu figura en tiempo récord</p>
+  </section>
+
+  <section id="catalog">
+    <h2 class="section-title">Nuestros servicios</h2>
+    <div id="products-grid"><div class="product-card" data-id="p1">
+      <div class="product-image"><img src="https://www.lunarosaspa.co/wp-content/uploads/2022/03/red.png" alt="Masaje reductivo"></div>
+      <div class="product-body">
+        <h3>Masaje reductivo</h3>
+        <div class="product-price">$50.000</div>
+        <p class="product-desc">Técnica enfocada en modelar tu figura y reducir medidas de forma progresiva.</p>
+        <a href="#" class="btn-whatsapp" onclick="pedirPorWhatsapp('Masaje reductivo'); return false;">
+          💬 Pedir por WhatsApp
+        </a>
+      </div>
+      
+    </div><div class="product-card" data-id="p2">
+      <div class="product-image"><img src="https://st4.depositphotos.com/34939642/39234/v/450/depositphotos_392347528-stock-illustration-woman-spa-flat-icon-vector.jpg" alt="Masaje antiestrés"></div>
+      <div class="product-body">
+        <h3>Masaje antiestrés</h3>
+        <div class="product-price">$70.000</div>
+        <p class="product-desc">Relajación profunda para liberar tensión, calmar la mente y recargar energía.</p>
+        <a href="#" class="btn-whatsapp" onclick="pedirPorWhatsapp('Masaje antiestrés'); return false;">
+          💬 Pedir por WhatsApp
+        </a>
+      </div>
+      
+    </div><div class="product-card" data-id="p3">
+      <div class="product-image"><img src="https://img.magnific.com/foto-gratis/cerrar-manos-masajeando-pierna_23-2148882151.jpg?semt=ais_hybrid&amp;w=740&amp;q=80" alt="Drenaje linfático"></div>
+      <div class="product-body">
+        <h3>Drenaje linfático</h3>
+        <div class="product-price">$75.000</div>
+        <p class="product-desc">Estimula la circulación, reduce la retención de líquidos y desinflama el cuerpo.</p>
+        <a href="#" class="btn-whatsapp" onclick="pedirPorWhatsapp('Drenaje linfático'); return false;">
+          💬 Pedir por WhatsApp
+        </a>
+      </div>
+      
+    </div></div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contáctanos</h2>
+    <div class="contact-buttons" id="contactButtons"><a class="contact-btn wa" href="https://wa.me/573011474550" target="_blank" rel="noopener">💬 WhatsApp</a><a class="contact-btn mail" href="mailto:gildaplaza20@gmail.com">✉️ Correo</a></div>
+    <p class="contact-city" id="bizCity">📍 Santa Marta</p>
+  </section>
+
+  <footer>
+    <p>© <span id="footerYear">2026</span> <span id="footerName">Cristinaplazaspa</span>. Todos los derechos reservados.</p>
+  </footer>
+
+</div>
+
+<!-- ============================================================
+     PANEL DE EDICIÓN — solo visible en el editor privado
+     ============================================================ -->
+
+
+
+
+<!-- Modal de producto (agregar / editar) -->
+
+
+
+
+<!-- ============================================================
+     DATOS DEL SITIO — bloque incrustado (fuente de verdad al abrir)
+     ============================================================ -->
+<script id="datos" type="application/json">{
+  "business": {
+    "name": "Cristinaplazaspa",
+    "slogan": "Para el mal tiempo, un buen masaje",
+    "description": "Ofrezco relajación, modelar tu figura en tiempo récord",
+    "icon": "C",
+    "city": "Santa Marta",
+    "whatsapp": "573011474550",
+    "instagram": "",
+    "email": "gildaplaza20@gmail.com",
+    "colorAccent": "#c99bb0",
+    "colorSoft": "#f3dce3"
+  },
+  "products": [
+    {
+      "id": "p1",
+      "name": "Masaje reductivo",
+      "price": "$50.000",
+      "description": "Técnica enfocada en modelar tu figura y reducir medidas de forma progresiva.",
+      "image": "https://www.lunarosaspa.co/wp-content/uploads/2022/03/red.png",
+      "category": "Corporal"
+    },
+    {
+      "id": "p2",
+      "name": "Masaje antiestrés",
+      "price": "$70.000",
+      "description": "Relajación profunda para liberar tensión, calmar la mente y recargar energía.",
+      "image": "https://st4.depositphotos.com/34939642/39234/v/450/depositphotos_392347528-stock-illustration-woman-spa-flat-icon-vector.jpg",
+      "category": "Relajación"
+    },
+    {
+      "id": "p3",
+      "name": "Drenaje linfático",
+      "price": "$75.000",
+      "description": "Estimula la circulación, reduce la retención de líquidos y desinflama el cuerpo.",
+      "image": "https://img.magnific.com/foto-gratis/cerrar-manos-masajeando-pierna_23-2148882151.jpg?semt=ais_hybrid&w=740&q=80",
+      "category": "Corporal"
+    }
+  ]
+}</script>
+
+
+
+
+
+</body></html>
